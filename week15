@@ -1,0 +1,44 @@
+MUHAMMED DUHAN ÖZDEMİR
+
+
+SELECT        musteri_kodu, MAX(sut_lt) AS Expr1
+FROM            alinan_sut
+GROUP BY musteri_kodu
+ORDER BY expr1 DESC
+
+
+
+
+SELECT        SUM(sut_lt) AS Expr1
+FROM            alinan_sut
+WHERE        (tarih BETWEEN '2014 - 04 - 01' AND '2014 - 04 - 30') AND (musteri_kodu = 203) 	
+
+
+SELECT        musteri_kodu, SUM(sut_lt) AS Expr1
+FROM            alinan_sut
+GROUP BY musteri_kodu
+ORDER BY expr1 DESC	
+
+
+
+
+
+
+SELECT        musteri.musteri_adi, alinan_sut.musteri_kodu, alinan_sut.sut_lt
+FROM            alinan_sut INNER JOIN
+                         musteri ON musteri.musteri_kodu = alinan_sut.musteri_kodu
+
+
+
+
+
+CREATE PROCEDURE bring_annually3
+(@date1 date, 
+@date2 date)
+as
+begin
+select sum(sut_lt)
+from alinan_sut
+where tarih between @date1 and @date2 
+
+end
